@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-vbem666e0-jwghu_7g-5vd4p6^(xh1gem@en4v!@s_3re&t_vr
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['sleepdisorderpredictioner.onrender.com']
 
 
 # Application definition
