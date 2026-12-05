@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sleep Health Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 600px;
+            max-width: 95%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b64;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: #243b64;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e8f4ff;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: red;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #243b64;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h3>Quick Sample Predictions</h3>
+<p>Select a sample to automatically fill the details and predict.</p>
+
+    <h1>Sleep Health Prediction</h1>
+
+    <p>Enter your personal and lifestyle details to predict a possible sleep disorder category.</p>
+
+    <form method="POST" action="{% url 'predict' %}">
+        {% csrf_token %}
+
+        <label>Person ID:</label>
+        <input type="number" name="person_id" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            {% for item in genders %}
+                <option value="{{ item }}">{{ item }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Occupation:</label>
+        <select name="occupation" required>
+            <option value="">Select Occupation</option>
+            {% for item in occupations %}
+                <option value="{{ item }}">{{ item }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Sleep Duration (hours):</label>
+        <input type="number" name="sleep_duration" step="0.1" min="0" required>
+
+        <label>Quality of Sleep (1-10):</label>
+        <input type="number" name="quality_of_sleep" min="1" max="10" required>
+
+        <label>Physical Activity Level:</label>
+        <input type="number" name="physical_activity_level" min="0" required>
+
+        <label>Stress Level (1-10):</label>
+        <input type="number" name="stress_level" min="1" max="10" required>
+
+        <label>BMI Category:</label>
+        <select name="bmi_category" required>
+            <option value="">Select BMI Category</option>
+            {% for item in bmi_categories %}
+                <option value="{{ item }}">{{ item }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Heart Rate (bpm):</label>
+        <input type="number" name="heart_rate" min="1" required>
+
+        <label>Daily Steps:</label>
+        <input type="number" name="daily_steps" min="0" required>
+
+        <label>Systolic Blood Pressure:</label>
+        <input type="number" name="systolic" min="1" required>
+
+        <label>Diastolic Blood Pressure:</label>
+        <input type="number" name="diastolic" min="1" required>
+
+        <button type="submit">Predict Sleep Disorder</button>
+    </form>
+
+    {% if prediction_result %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <h3>{{ prediction_result }}</h3>
+            <p>This is an educational machine-learning prediction, not a medical diagnosis.</p>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+
+    <a href="/" class="back">Back to Home</a>
+
+</div>
+
+</body>
+</html>
